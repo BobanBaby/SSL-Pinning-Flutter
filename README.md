@@ -16,18 +16,24 @@ A Dart 3 CLI tool and helper library to convert X.509 SSL/TLS certificates (`.pe
 
 ## Installation & Setup
 
-Clone this repository and install dependencies:
+### Option 1: Install globally directly from GitHub (recommended)
+
+```bash
+dart pub global activate --source git https://github.com/BobanBaby/SSL-Pinning-Flutter.git
+```
+
+Then run `flutter_cert` from inside any Flutter project:
+
+```bash
+flutter_cert --host api.example.com -o lib/certs/api_cert.dart
+```
+
+### Option 2: Clone locally
 
 ```bash
 git clone https://github.com/BobanBaby/SSL-Pinning-Flutter.git
 cd SSL-Pinning-Flutter
 dart pub get
-```
-
-Or activate it globally from the local directory:
-
-```bash
-dart pub global activate --source path .
 ```
 
 ---

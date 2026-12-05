@@ -61,7 +61,8 @@ Future<int> runCli(List<String> arguments) async {
       return 1;
     }
   } else {
-    final rawInput = inputOption ?? (restArgs.isNotEmpty ? restArgs.first : null);
+    final rawInput =
+        inputOption ?? (restArgs.isNotEmpty ? restArgs.first : null);
     if (rawInput == null || rawInput.trim().isEmpty) {
       stderr.writeln('Error: Provide a certificate file path or --host.');
       stderr.writeln();
@@ -80,7 +81,8 @@ Future<int> runCli(List<String> arguments) async {
 
     rawBytes = resolvedFile.readAsBytesSync();
     if (rawBytes.isEmpty) {
-      stderr.writeln('Error: Certificate file "${resolvedFile.path}" is empty.');
+      stderr
+          .writeln('Error: Certificate file "${resolvedFile.path}" is empty.');
       return 1;
     }
     defaultBaseName = p.basenameWithoutExtension(resolvedFile.path);
@@ -118,7 +120,8 @@ Future<int> runCli(List<String> arguments) async {
   outFile.parent.createSync(recursive: true);
   outFile.writeAsStringSync(dartCode);
 
-  stdout.writeln('Generated ${outFile.path} ($variableName, ${outputBytes.length} bytes)');
+  stdout.writeln(
+      'Generated ${outFile.path} ($variableName, ${outputBytes.length} bytes)');
   if (!results.flag('fingerprint')) {
     stdout.writeln('SHA-256: $fingerprint');
   }
@@ -193,8 +196,10 @@ void _printUsage(ArgParser parser, {IOSink? sink}) {
   out.writeln();
   out.writeln('Examples:');
   out.writeln('  dart run flutter_cert certs/api.pem');
-  out.writeln('  dart run flutter_cert -i api.pem -o lib/certs/api_cert.dart -n apiCert');
-  out.writeln('  dart run flutter_cert --host api.example.com --output lib/certs/api.dart');
+  out.writeln(
+      '  dart run flutter_cert -i api.pem -o lib/certs/api_cert.dart -n apiCert');
+  out.writeln(
+      '  dart run flutter_cert --host api.example.com --output lib/certs/api.dart');
   out.writeln();
   out.writeln(parser.usage);
 }
